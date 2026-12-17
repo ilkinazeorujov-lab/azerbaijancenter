@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Азербайджанский центр — Актау | azerbaijancenter.kz</title>
+  <meta name="description" content="Официальный информационный портал Общественного фонда «Азербайджанский центр» в Актау, Республика Казахстан. Новости, образовательные, научные и культурные проекты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a52;
+      --az-blue: #0066b3;
+      --kz-teal: #0099b5;
+      --az-red: #c8102e;
+      --az-green: #00843d;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #5a6a7e;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 37, 55, 0.06);
+      --shadow-hover: 0 10px 28px rgba(15, 37, 55, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Top accent ribbon combining KZ & AZ colors */
+    .flag-ribbon {
+      height: 4px;
+      background: linear-gradient(90deg, var(--kz-teal) 0%, var(--az-blue) 45%, var(--az-red) 75%, var(--az-green) 100%);
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 37, 55, 0.04);
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--az-blue) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    nav.desktop-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav.desktop-nav a:hover { color: var(--az-blue); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 12px 0 18px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 10px 4px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #153957 55%, #0c5d78 100%);
+      color: #fff;
+      padding: 72px 0 68px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 153, 181, 0.28) 0%, rgba(0, 153, 181, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--kz-teal);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #00829a; }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--az-blue);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--navy);
+    }
+
+    /* Filters */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .news-thumb {
+      height: 150px;
+      background: linear-gradient(135deg, #0f2537 0%, #0066b3 100%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .news-thumb.teal { background: linear-gradient(135deg, #0f3d4c 0%, #0099b5 100%); }
+    .news-thumb.crimson { background: linear-gradient(135deg, #4a1525 0%, #991b2e 100%); }
+    .news-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .news-date {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .news-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-body h3 {
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .news-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .news-more {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--az-blue);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .news-more:hover { text-decoration: underline; }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .about-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .pillar-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+    }
+    .pillar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--kz-teal);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Countries Grid */
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .country-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--az-blue);
+    }
+    .country-card.kz { border-top-color: var(--kz-teal); }
+    .country-card h3 {
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .fact-list {
+      list-style: none;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .fact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .fact-list span { color: var(--muted); }
+    .fact-list strong { color: var(--navy); text-align: right; }
+    .country-desc { font-size: 14.5px; color: var(--muted); }
+
+    /* Memory Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .memory-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--az-red);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .memory-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--az-red);
+      margin-bottom: 6px;
+    }
+    .memory-card h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .memory-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .contact-box h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .contact-box p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-pill:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 32px 0;
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 28px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      border: none;
+      background: var(--bg);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .modal-meta {
+      font-size: 13px;
+      color: var(--az-blue);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .modal-box h3 {
+      font-size: 21px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .modal-content {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    @media (max-width: 900px) {
+      nav.desktop-nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-ribbon"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#top" class="brand">
+          <div class="brand-mark">AC</div>
+          <div class="brand-text">
+            <strong data-i18n="brandTitle">Азербайджанский центр</strong>
+            <span data-i18n="brandSub">Общественный фонд · Актау</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav">
+          <a href="#news" data-i18n="navNews">Новости</a>
+          <a href="#about" data-i18n="navAbout">О центре</a>
+          <a href="#countries" data-i18n="navCountries">Азербайджан и Казахстан</a>
+          <a href="#memory" data-i18n="navMemory">Память</a>
+          <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">ҚАЗ</button>
+            <button class="lang-btn" data-lang="az">AZ</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="#news" data-i18n="navNews">Новости</a>
+        <a href="#about" data-i18n="navAbout">О центре</a>
+        <a href="#countries" data-i18n="navCountries">Азербайджан и Казахстан</a>
+        <a href="#memory" data-i18n="navMemory">Память</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-badge" data-i18n="heroBadge">Актау · Республика Казахстан · azerbaijancenter.kz</div>
+          <h1 data-i18n="heroTitle">Мост дружбы, науки и культуры между Казахстаном и Азербайджаном</h1>
+          <p data-i18n="heroSubtitle">Официальный портал Общественного фонда «Азербайджанский центр». Новости, образовательные программы, международные научные проекты и культурные инициативы в Прикаспийском регионе.</p>
+          <div class="hero-buttons">
+            <a href="#news" class="btn btn-primary" data-i18n="heroBtnNews">Читать новости</a>
+            <a href="#contacts" class="btn btn-outline-light" data-i18n="heroBtnContact">Связаться с нами</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label" data-i18n="newsLabel">Лента событий</div>
+            <h2 class="section-title" data-i18n="newsTitle">Новости и мероприятия</h2>
+          </div>
+          <div class="filter-row" id="newsFilters">
+            <button class="filter-btn active" data-cat="all" data-i18n="catAll">Все</button>
+            <button class="filter-btn" data-cat="science" data-i18n="catScience">Наука и образование</button>
+            <button class="filter-btn" data-cat="culture" data-i18n="catCulture">Культура и молодёжь</button>
+            <button class="filter-btn" data-cat="memory" data-i18n="catMemory">Памятные даты</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label" data-i18n="aboutLabel">О фонде</div>
+            <h2 class="section-title" data-i18n="aboutTitle">Деятельность Азербайджанского центра</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p style="font-size: 16px; margin-bottom: 16px;" data-i18n="aboutP1">
+              Общественный фонд «Азербайджанский центр» в городе Актау реализует культурно-просветительские, молодёжные и научно-образовательные проекты, направленные на укрепление стратегического партнёрства и гуманитарных связей между Казахстаном и Азербайджаном.
+            </p>
+            <p style="font-size: 15.5px; color: var(--muted);" data-i18n="aboutP2">
+              Центр активно сотрудничает с высшими учебными заведениями, включая Yessenov University и Бакинский государственный университет, поддерживает академическую мобильность студентов и преподавателей, проводит международные семинары, молодёжные школы и открытые лекции.
+            </p>
+          </div>
+          <div class="about-card">
+            <h3 style="font-size: 17px; color: var(--navy);" data-i18n="pillarsTitle">Ключевые направления работы</h3>
+            <ul class="pillar-list">
+              <li><span class="pillar-dot"></span><span data-i18n="pillar1">Развитие академического сотрудничества и совместных образовательных программ.</span></li>
+              <li><span class="pillar-dot"></span><span data-i18n="pillar2">Организация молодёжных форумов, сезонных школ и интеллектуальных встреч.</span></li>
+              <li><span class="pillar-dot"></span><span data-i18n="pillar3">Сохранение исторической памяти, популяризация культуры и традиций.</span></li>
+              <li><span class="pillar-dot"></span><span data-i18n="pillar4">Информационная и экспертная поддержка казахстанско-азербайджанского диалога.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countries">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label" data-i18n="countriesLabel">Справочный раздел</div>
+            <h2 class="section-title" data-i18n="countriesTitle">Азербайджан и Казахстан</h2>
+          </div>
+        </div>
+        <div class="countries-grid">
+          <div class="country-card">
+            <h3 data-i18n="azTitle">Азербайджанская Республика</h3>
+            <ul class="fact-list">
+              <li><span data-i18n="lblCapital">Столица</span><strong data-i18n="azCapital">Баку</strong></li>
+              <li><span data-i18n="lblPresident">Президент</span><strong data-i18n="azPresident">Ильхам Алиев</strong></li>
+              <li><span data-i18n="lblPop">Население</span><strong data-i18n="azPop">более 10,2 млн чел.</strong></li>
+              <li><span data-i18n="lblLang">Государственный язык</span><strong data-i18n="azLang">Азербайджанский</strong></li>
+            </ul>
+            <p class="country-desc" data-i18n="azDesc">
+              Динамично развивающееся государство на западном побережье Каспийского моря, стратегический союзник Казахстана и важнейший транспортно-энергетический узел Евразии.
+            </p>
+          </div>
+
+          <div class="country-card kz">
+            <h3 data-i18n="kzTitle">Республика Казахстан</h3>
+            <ul class="fact-list">
+              <li><span data-i18n="lblCapital">Столица</span><strong data-i18n="kzCapital">Астана</strong></li>
+              <li><span data-i18n="lblPresident">Президент</span><strong data-i18n="kzPresident">Касым-Жомарт Токаев</strong></li>
+              <li><span data-i18n="lblPop">Население</span><strong data-i18n="kzPop">более 20 млн чел.</strong></li>
+              <li><span data-i18n="lblLang">Государственный язык</span><strong data-i18n="kzLang">Казахский</strong></li>
+            </ul>
+            <p class="country-desc" data-i18n="kzDesc">
+              Крупнейшее государство Центральной Азии. Мангистауская область и портовый город Актау выступают главными морскими воротами Казахстана на Каспии и ключевым звеном Транскаспийского маршрута.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memory" class="alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label" data-i18n="memoryLabel">Историческая память</div>
+            <h2 class="section-title" data-i18n="memoryTitle">Памятные даты</h2>
+          </div>
+        </div>
+        <div class="memory-grid">
+          <div class="memory-card">
+            <div class="memory-date" data-i18n="mem1Date">20 января</div>
+            <h3 data-i18n="mem1Title">Январская трагедия (1990)</h3>
+            <p data-i18n="mem1Desc">День всенародной скорби в память о мирных жителях Баку, ставших жертвами событий января 1990 года на пути к независимости Азербайджана.</p>
+          </div>
+          <div class="memory-card">
+            <div class="memory-date" data-i18n="mem2Date">26 февраля</div>
+            <h3 data-i18n="mem2Title">Трагедия Ходжалы (1992)</h3>
+            <p data-i18n="mem2Desc">Ежегодные памятные встречи, открытые лекции и просветительские мероприятия в память о жертвах Ходжалинской трагедии.</p>
+          </div>
+          <div class="memory-card">
+            <div class="memory-date" data-i18n="mem3Date">31 марта</div>
+            <h3 data-i18n="mem3Title">День памяти (1918)</h3>
+            <p data-i18n="mem3Desc">Историческая дата памяти жертв трагических мартовских событий 1918 года в истории азербайджанского народа.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label" data-i18n="contactsLabel">Обратная связь</div>
+            <h2 class="section-title" data-i18n="contactsTitle">Контакты центра</h2>
+          </div>
+        </div>
+        <div class="contacts-grid">
+          <div class="contact-box">
+            <h3 data-i18n="addrHeading">Адрес и расположение</h3>
+            <p data-i18n="addrText">Республика Казахстан, Мангистауская область, г. Актау (база Yessenov University)</p>
+            <p><strong data-i18n="emailLabel">Эл. почта:</strong> info@azerbaijancenter.kz</p>
+            <p><strong data-i18n="phoneLabel">Телефон:</strong> <span data-i18n="phonePlaceholder">+7 (___) ___-__-__ (добавим на следующем шаге)</span></p>
+          </div>
+          <div class="contact-box">
+            <h3 data-i18n="socialHeading">Мы в социальных сетях и мессенджерах</h3>
+            <p data-i18n="socialDesc">Подписывайтесь на обновления центра, чтобы первыми узнавать о новых мероприятиях, форумах и публикациях.</p>
+            <div class="social-row">
+              <a class="social-pill" href="#contacts">Facebook</a>
+              <a class="social-pill" href="#contacts">Instagram</a>
+              <a class="social-pill" href="#contacts">Telegram</a>
+              <a class="social-pill" href="#contacts">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div data-i18n="footerCopy">© 2026 Общественный фонд «Азербайджанский центр» · Актау, Казахстан</div>
+        <div>azerbaijancenter.kz</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <div class="modal-meta" id="modalMeta"></div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      ru: {
+        brandTitle: "Азербайджанский центр",
+        brandSub: "Общественный фонд · Актау",
+        navNews: "Новости",
+        navAbout: "О центре",
+        navCountries: "Азербайджан и Казахстан",
+        navMemory: "Память",
+        navContacts: "Контакты",
+        heroBadge: "Актау · Республика Казахстан · azerbaijancenter.kz",
+        heroTitle: "Мост дружбы, науки и культуры между Казахстаном и Азербайджаном",
+        heroSubtitle: "Официальный портал Общественного фонда «Азербайджанский центр». Новости, образовательные программы, международные научные проекты и культурные инициативы в Прикаспийском регионе.",
+        heroBtnNews: "Читать новости",
+        heroBtnContact: "Связаться с нами",
+        newsLabel: "Лента событий",
+        newsTitle: "Новости и мероприятия",
+        catAll: "Все",
+        catScience: "Наука и образование",
+        catCulture: "Культура и молодёжь",
+        catMemory: "Памятные даты",
+        readMore: "Читать подробнее →",
+        aboutLabel: "О фонде",
+        aboutTitle: "Деятельность Азербайджанского центра",
+        aboutP1: "Общественный фонд «Азербайджанский центр» в городе Актау реализует культурно-просветительские, молодёжные и научно-образовательные проекты, направленные на укрепление стратегического партнёрства и гуманитарных связей между Казахстаном и Азербайджаном.",
+        aboutP2: "Центр активно сотрудничает с высшими учебными заведениями, включая Yessenov University и Бакинский государственный университет, поддерживает академическую мобильность студентов и преподавателей, проводит международные семинары, молодёжные школы и открытые лекции.",
+        pillarsTitle: "Ключевые направления работы",
+        pillar1: "Развитие академического сотрудничества и совместных образовательных программ.",
+        pillar2: "Организация молодёжных форумов, сезонных школ и интеллектуальных встреч.",
+        pillar3: "Сохранение исторической памяти, популяризация культуры и традиций.",
+        pillar4: "Информационная и экспертная поддержка казахстанско-азербайджанского диалога.",
+        countriesLabel: "Справочный раздел",
+        countriesTitle: "Азербайджан и Казахстан",
+        azTitle: "Азербайджанская Республика",
+        kzTitle: "Республика Казахстан",
+        lblCapital: "Столица",
+        lblPresident: "Президент",
+        lblPop: "Население",
+        lblLang: "Государственный язык",
+        azCapital: "Баку",
+        azPresident: "Ильхам Алиев",
+        azPop: "более 10,2 млн чел.",
+        azLang: "Азербайджанский",
+        azDesc: "Динамично развивающееся государство на западном побережье Каспийского моря, стратегический союзник Казахстана и важнейший транспортно-энергетический узел Евразии.",
+        kzCapital: "Астана",
+        kzPresident: "Касым-Жомарт Токаев",
+        kzPop: "более 20 млн чел.",
+        kzLang: "Казахский",
+        kzDesc: "Крупнейшее государство Центральной Азии. Мангистауская область и портовый город Актау выступают главными морскими воротами Казахстана на Каспии и ключевым звеном Транскаспийского маршрута.",
+        memoryLabel: "Историческая память",
+        memoryTitle: "Памятные даты",
+        mem1Date: "20 января",
+        mem1Title: "Январская трагедия (1990)",
+        mem1Desc: "День всенародной скорби в память о мирных жителях Баку, ставших жертвами событий января 1990 года на пути к независимости Азербайджана.",
+        mem2Date: "26 февраля",
+        mem2Title: "Трагедия Ходжалы (1992)",
+        mem2Desc: "Ежегодные памятные встречи, открытые лекции и просветительские мероприятия в память о жертвах Ходжалинской трагедии.",
+        mem3Date: "31 марта",
+        mem3Title: "День памяти (1918)",
+        mem3Desc: "Историческая дата памяти жертв трагических мартовских событий 1918 года в истории азербайджанского народа.",
+        contactsLabel: "Обратная связь",
+        contactsTitle: "Контакты центра",
+        addrHeading: "Адрес и расположение",
+        addrText: "Республика Казахстан, Мангистауская область, г. Актау (база Yessenov University)",
+        emailLabel: "Эл. почта:",
+        phoneLabel: "Телефон:",
+        phonePlaceholder: "+7 (___) ___-__-__ (добавим на следующем шаге)",
+        socialHeading: "Мы в социальных сетях и мессенджерах",
+        socialDesc: "Подписывайтесь на обновления центра, чтобы первыми узнавать о новых мероприятиях, форумах и публикациях.",
+        footerCopy: "© 2026 Общественный фонд «Азербайджанский центр» · Актау, Казахстан"
+      },
+      kz: {
+        brandTitle: "Әзербайжан орталығы",
+        brandSub: "Қоғамдық қор · Ақтау",
+        navNews: "Жаңалықтар",
+        navAbout: "Орталық туралы",
+        navCountries: "Әзербайжан және Қазақстан",
+        navMemory: "Тағылым",
+        navContacts: "Байланыс",
+        heroBadge: "Ақтау · Қазақстан Республикасы · azerbaijancenter.kz",
+        heroTitle: "Қазақстан мен Әзербайжан арасындағы достық, ғылым және мәдениет көпірі",
+        heroSubtitle: "«Әзербайжан орталығы» қоғамдық қорының ресми порталы. Каспий маңы өңіріндегі жаңалықтар, білім беру бағдарламалары, халықаралық ғылыми және мәдени жобалар.",
+        heroBtnNews: "Жаңалықтарды оқу",
+        heroBtnContact: "Байланысу",
+        newsLabel: "Оқиғалар лентасы",
+        newsTitle: "Жаңалықтар мен іс-шаралар",
+        catAll: "Барлығы",
+        catScience: "Ғылым және білім",
+        catCulture: "Мәдениет және жастар",
+        catMemory: "Естелік күндер",
+        readMore: "Толығырақ оқу →",
+        aboutLabel: "Қор туралы",
+        aboutTitle: "Әзербайжан орталығының қызметі",
+        aboutP1: "Ақтау қаласындағы «Әзербайжан орталығы» қоғамдық қоры Қазақстан мен Әзербайжан арасындағы стратегиялық әріптестік пен гуманитарлық байланыстарды нығайтуға бағытталған мәдени-ағартушылық, жастар және ғылыми-білім беру жобаларын жүзеге асырады.",
+        aboutP2: "Орталық Yessenov University және Баку мемлекеттік университетімен тығыз ынтымақтастық орнатқан, студенттер мен оқытушылардың академиялық ұтқырлығын қолдайды, халықаралық семинарлар мен жастар мектептерін ұйымдастырады.",
+        pillarsTitle: "Жұмыстың негізгі бағыттары",
+        pillar1: "Академиялық ынтымақтастықты және бірлескен білім беру бағдарламаларын дамыту.",
+        pillar2: "Жастар форумдарын, маусымдық мектептер мен зияткерлік кездесулерді ұйымдастыру.",
+        pillar3: "Тарихи жадты сақтау, мәдениет пен дәстүрлерді насихаттау.",
+        pillar4: "Қазақстан-Әзербайжан диалогына ақпараттық және сараптамалық қолдау көрсету.",
+        countriesLabel: "Анықтамалық бөлім",
+        countriesTitle: "Әзербайжан және Қазақстан",
+        azTitle: "Әзербайжан Республикасы",
+        kzTitle: "Қазақстан Республикасы",
+        lblCapital: "Астанасы",
+        lblPresident: "Президенті",
+        lblPop: "Халқы",
+        lblLang: "Мемлекеттік тілі",
+        azCapital: "Баку",
+        azPresident: "Ильхам Әлиев",
+        azPop: "10,2 млн-нан астам",
+        azLang: "Әзербайжан тілі",
+        azDesc: "Каспий теңізінің батыс жағалауында орналасқан қарқынды дамып келе жатқан мемлекет, Қазақстанның стратегиялық одақтасы және Еуразияның маңызды көлік-энергетикалық торабы.",
+        kzCapital: "Астана",
+        kzPresident: "Қасым-Жомарт Тоқаев",
+        kzPop: "20 млн-нан астам",
+        kzLang: "Қазақ тілі",
+        kzDesc: "Орталық Азиядағы ең ірі мемлекет. Маңғыстау облысы мен Ақтау портты қаласы — Қазақстанның Каспийдегі басты теңіз қақпасы және Транскаспий бағытының негізгі буыны.",
+        memoryLabel: "Тарихи жады",
+        memoryTitle: "Естелік күндер",
+        mem1Date: "20 қаңтар",
+        mem1Title: "Қаңтар қасіреті (1990)",
+        mem1Desc: "Әзербайжанның тәуелсіздігі жолында 1990 жылғы қаңтар оқиғаларында қаза тапқан бейбіт тұрғындарды еске алу күні.",
+        mem2Date: "26 ақпан",
+        mem2Title: "Ходжалы қасіреті (1992)",
+        mem2Desc: "Ходжалы құрбандарын еске алуға арналған жыл сайынғы кездесулер, ашық дәрістер және ағартушылық іс-шаралар.",
+        mem3Date: "31 наурыз",
+        mem3Title: "Еске алу күні (1918)",
+        mem3Desc: "Әзербайжан халқының тарихындағы 1918 жылғы наурыз оқиғаларының құрбандарын еске алу күні.",
+        contactsLabel: "Кері байланыс",
+        contactsTitle: "Орталық байланыстары",
+        addrHeading: "Мекенжайы",
+        addrText: "Қазақстан Республикасы, Маңғыстау облысы, Ақтау қаласы (Yessenov University базасы)",
+        emailLabel: "Эл. пошта:",
+        phoneLabel: "Телефон:",
+        phonePlaceholder: "+7 (___) ___-__-__ (келесі қадамда қосамыз)",
+        socialHeading: "Әлеуметтік желілер мен мессенджерлер",
+        socialDesc: "Жаңа іс-шаралар, форумдар мен жарияланымдар туралы алғашқы болып білу үшін жазылыңыз.",
+        footerCopy: "© 2026 «Әзербайжан орталығы» қоғамдық қоры · Ақтау, Қазақстан"
+      },
+      az: {
+        brandTitle: "Azərbaycan Mərkəzi",
+        brandSub: "İctimai Fond · Aktau",
+        navNews: "Xəbərlər",
+        navAbout: "Mərkəz haqqında",
+        navCountries: "Azərbaycan və Qazaxıstan",
+        navMemory: "Yaddaş",
+        navContacts: "Əlaqə",
+        heroBadge: "Aktau · Qazaxıstan Respublikası · azerbaijancenter.kz",
+        heroTitle: "Qazaxıstan və Azərbaycan arasında dostluq, elm və mədəniyyət körpüsü",
+        heroSubtitle: "«Azərbaycan Mərkəzi» İctimai Fondunun rəsmi portalı. Xəzər regionunda xəbərlər, təhsil proqramları, beynəlxalq elmi layihələr və mədəni təşəbbüslər.",
+        heroBtnNews: "Xəbərləri oxu",
+        heroBtnContact: "Bizimlə əlaqə",
+        newsLabel: "Hadisələr lenti",
+        newsTitle: "Xəbərlər və tədbirlər",
+        catAll: "Hamısı",
+        catScience: "Elm və təhsil",
+        catCulture: "Mədəniyyət və gənclər",
+        catMemory: "Anım günləri",
+        readMore: "Ətraflı oxu →",
+        aboutLabel: "Fond haqqında",
+        aboutTitle: "Azərbaycan Mərkəzinin fəaliyyəti",
+        aboutP1: "Aktau şəhərindəki «Azərbaycan Mərkəzi» İctimai Fondu Qazaxıstan və Azərbaycan arasında strateji tərəfdaşlığın və humanitar əlaqələrin möhkəmləndirilməsinə yönəlmiş mədəni-maarif, gənclər və elmi-təhsil layihələri həyata keçirir.",
+        aboutP2: "Mərkəz Yessenov University və Bakı Dövlət Universiteti daxil olmaqla ali təhsil müəssisələri ilə fəal əməkdaşlıq edir, akademik mobilliyi dəstəkləyir, beynəlxalq seminarlar və gənclər məktəbləri təşkil edir.",
+        pillarsTitle: "Əsas fəaliyyət istiqamətləri",
+        pillar1: "Akademik əməkdaşlığın və birgə təhsil proqramlarının inkişafı.",
+        pillar2: "Gənclər forumlarının, mövsümi məktəblərin və intellektual görüşlərin təşkili.",
+        pillar3: "Tarixi yaddaşın qorunması, mədəniyyət və ənənələrin təbliği.",
+        pillar4: "Qazaxıstan-Azərbaycan dialoquna informasiya və ekspert dəstəyi.",
+        countriesLabel: "Məlumat bölməsi",
+        countriesTitle: "Azərbaycan və Qazaxıstan",
+        azTitle: "Azərbaycan Respublikası",
+        kzTitle: "Qazaxıstan Respublikası",
+        lblCapital: "Paytaxt",
+        lblPresident: "Prezident",
+        lblPop: "Əhali",
+        lblLang: "Dövlət dili",
+        azCapital: "Bakı",
+        azPresident: "İlham Əliyev",
+        azPop: "10,2 milyondan çox",
+        azLang: "Azərbaycan dili",
+        azDesc: "Xəzər dənizinin qərb sahilində dinamik inkişaf edən dövlət, Qazaxıstanın strateji müttəfiqi və Avrasiyanın mühüm nəqliyyat-enerji qovşağı.",
+        kzCapital: "Astana",
+        kzPresident: "Kasım-Jomart Tokayev",
+        kzPop: "20 milyondan çox",
+        kzLang: "Qazax dili",
+        kzDesc: "Mərkəzi Asiyanın ən böyük dövləti. Manqıstau vilayəti və Aktau liman şəhəri Qazaxıstanın Xəzərdəki əsas dəniz qapısı və Transxəzər marşrutunun mühüm halqasıdır.",
+        memoryLabel: "Tarixi yaddaş",
+        memoryTitle: "Anım günləri",
+        mem1Date: "20 yanvar",
+        mem1Title: "20 Yanvar faciəsi (1990)",
+        mem1Desc: "Azərbaycanın müstəqilliyi yolunda 1990-cı il yanvar hadisələrinin qurbanı olmuş dinc sakinlərin xatirəsinə həsr olunan Ümumxalq Hüzn Günü.",
+        mem2Date: "26 fevral",
+        mem2Title: "Xocalı faciəsi (1992)",
+        mem2Desc: "Xocalı qurbanlarının xatirəsinə həsr olunmuş illik anım görüşləri, açıq mühazirələr və maarifləndirici tədbirlər.",
+        mem3Date: "31 mart",
+        mem3Title: "31 Mart Anım Günü (1918)",
+        mem3Desc: "Azərbaycan xalqının tarixində 1918-ci ilin mart hadisələri qurbanlarının xatirəsini anma günü.",
+        contactsLabel: "Əks əlaqə",
+        contactsTitle: "Mərkəzin əlaqə vasitələri",
+        addrHeading: "Ünvan",
+        addrText: "Qazaxıstan Respublikası, Manqıstau vilayəti, Aktau şəhəri (Yessenov University bazası)",
+        emailLabel: "E-poçt:",
+        phoneLabel: "Telefon:",
+        phonePlaceholder: "+7 (___) ___-__-__ (növbəti addımda əlavə edəcəyik)",
+        socialHeading: "Sosial şəbəkələr və messencerlər",
+        socialDesc: "Yeni tədbirlər, forumlar və nəşrlər haqqında ilk xəbərdar olmaq üçün abunə olun.",
+        footerCopy: "© 2026 «Azərbaycan Mərkəzi» İctimai Fondu · Aktau, Qazaxıstan"
+      }
+    };
+
+    // Starter news feed (will be replaced with real Facebook posts & uCoz archive)
+    const NEWS_ITEMS = [
+      {
+        id: 1,
+        cat: "science",
+        theme: "",
+        date: "2026",
+        tag: { ru: "Наука и образование", kz: "Ғылым және білім", az: "Elm və təhsil" },
+        title: {
+          ru: "Академическое сотрудничество Актау и Баку: итоги и новые горизонты",
+          kz: "Ақтау мен Баку академиялық ынтымақтастығы: қорытындылар мен жаңа көкжиектер",
+          az: "Aktau və Bakı akademik əməkdaşlığı: yekunlar və yeni üfüqlər"
+        },
+        excerpt: {
+          ru: "Развитие совместных образовательных программ, обмен опытом между преподавателями и международные научные семинары в Прикаспийском регионе.",
+          kz: "Бірлескен білім беру бағдарламаларын дамыту, оқытушылар арасындағы тәжірибе алмасу және Каспий өңіріндегі халықаралық ғылыми семинарлар.",
+          az: "Birgə təhsil proqramlarının inkişafı, müəllimlər arasında təcrübə mübadiləsi və Xəzər regionunda beynəlxalq elmi seminarlar."
+        },
+        body: {
+          ru: "Этот блок — стартовый пример публикации. На следующих шагах мы загрузим сюда ваши реальные новости с фотографиями, перенесём архив со старого сайта и подключим удобную публикацию из Facebook.",
+          kz: "Бұл блок — бастапқы жарияланым үлгісі. Келесі қадамдарда мұнда фотосуреттері бар нақты жаңалықтарыңызды жүктеп, ескі сайттың мұрағатын көшіреміз.",
+          az: "Bu blok — başlanğıc nümunəsidir. Növbəti addımlarda bura fotolarla birlikdə real xəbərlərinizi yükləyəcək və köhnə saytın arxivini köçürəcəyik."
+        }
+      },
+      {
+        id: 2,
+        cat: "culture",
+        theme: "teal",
+        date: "2026",
+        tag: { ru: "Культура и молодёжь", kz: "Мәдениет және жастар", az: "Mədəniyyət və gənclər" },
+        title: {
+          ru: "Молодёжные образовательные и культурные инициативы фонда",
+          kz: "Қордың жастарға арналған білім беру және мәдени бастамалары",
+          az: "Fondun gənclər üçün təhsil və mədəni təşəbbüsləri"
+        },
+        excerpt: {
+          ru: "Проведение молодёжных школ, открытых интеллектуальных встреч и культурных программ с участием студентов и приглашённых экспертов.",
+          kz: "Студенттер мен шақырылған сарапшылардың қатысуымен жастар мектептерін, ашық зияткерлік кездесулер мен мәдени бағдарламаларды өткізу.",
+          az: "Tələbələrin və dəvət olunmuş ekspertlərin iştirakı ilə gənclər məktəblərinin, açıq intellektual görüşlərin və mədəni proqramların keçirilməsi."
+        },
+        body: {
+          ru: "Здесь будут публиковаться отчёты о молодёжных школах, форумах, открытых уроках и культурных мероприятиях центра с фотогалереями и ссылками на СМИ.",
+          kz: "Мұнда орталықтың жастар мектептері, форумдары, ашық сабақтары және мәдени іс-шаралары туралы есептер жарияланады.",
+          az: "Burada mərkəzin gənclər məktəbləri, forumları, açıq dərsləri və mədəni tədbirləri barədə hesabatlar dərc olunacaq."
+        }
+      },
+      {
+        id: 3,
+        cat: "memory",
+        theme: "crimson",
+        date: "2026",
+        tag: { ru: "Памятные даты", kz: "Естелік күндер", az: "Anım günləri" },
+        title: {
+          ru: "Памятные встречи и открытые уроки истории в Азербайджанском центре",
+          kz: "Әзербайжан орталығындағы еске алу кездесулері мен ашық тарих сабақтары",
+          az: "Azərbaycan Mərkəzində anım görüşləri və açıq tarix dərsləri"
+        },
+        excerpt: {
+          ru: "Сохранение исторической памяти, просветительские мероприятия и диалог поколений с участием молодёжи и общественности.",
+          kz: "Тарихи жадты сақтау, жастар мен қоғам өкілдерінің қатысуымен ағартушылық іс-шаралар және ұрпақтар диалогы.",
+          az: "Tarixi yaddaşın qorunması, gənclərin və ictimaiyyətin iştirakı ilə maarifləndirici tədbirlər və nəsillər dialoqu."
+        },
+        body: {
+          ru: "В этом разделе будут храниться материалы о памятных встречах, круглых столах и тематических уроках, проводимых фондом в Актау и других городах Казахстана.",
+          kz: "Бұл бөлімде Ақтауда және Қазақстанның басқа қалаларында қор өткізетін еске алу кездесулері мен дөңгелек үстелдер туралы материалдар сақталады.",
+          az: "Bu bölmədə fondun Aktauda və Qazaxıstanın digər şəhərlərində keçirdiyi anım görüşləri və dəyirmi masalar barədə materiallar toplanacaq."
+        }
+      }
+    ];
+
+    let currentLang = "ru";
+    let currentCat = "all";
+
+    function renderNews() {
+      const grid = document.getElementById("newsGrid");
+      const filtered = currentCat === "all"
+        ? NEWS_ITEMS
+        : NEWS_ITEMS.filter(item => item.cat === currentCat);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="news-card">
+          <div class="news-thumb ${item.theme}">
+            <span class="news-tag">${item.tag[currentLang]}</span>
+            <span class="news-date">${item.date}</span>
+          </div>
+          <div class="news-body">
+            <h3>${item.title[currentLang]}</h3>
+            <p>${item.excerpt[currentLang]}</p>
+            <button class="news-more" onclick="openArticle(${item.id})">${I18N[currentLang].readMore}</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "kz" ? "kk" : lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      renderNews();
+    }
+
+    function openArticle(id) {
+      const item = NEWS_ITEMS.find(n => n.id === id);
+      if (!item) return;
+      document.getElementById("modalMeta").textContent = `${item.tag[currentLang]} · ${item.date}`;
+      document.getElementById("modalTitle").textContent = item.title[currentLang];
+      document.getElementById("modalContent").textContent = item.body[currentLang];
+      document.getElementById("articleModal").classList.add("open");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", () => {
+      document.getElementById("articleModal").classList.remove("open");
+    });
+    document.getElementById("articleModal").addEventListener("click", (e) => {
+      if (e.target.id === "articleModal") e.target.classList.remove("open");
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentCat = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNews();
+      });
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+    menuToggle.addEventListener("click", () => mobileNav.classList.toggle("open"));
+    mobileNav.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => mobileNav.classList.remove("open"));
+    });
+
+    applyLanguage("ru");
+  </script>
+</body>
+</html>
