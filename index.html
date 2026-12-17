@@ -1329,15 +1329,39 @@
       color: var(--gold-light);
       border-color: var(--obsidian);
     }
+    .modal-hero-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: var(--surface-soft);
+    }
     .modal-hero-img {
       width: 100%;
       max-height: 310px;
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
       display: block;
+      transition: transform 0.35s ease;
     }
+    .modal-hero-wrap:hover .modal-hero-img { transform: scale(1.03); }
+    .modal-zoom-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(7, 16, 31, 0.72);
+      color: var(--gold-light);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .modal-hero-wrap:hover .modal-zoom-badge { transform: translateY(-1px); }
     .modal-content p { margin-bottom: 12px; }
     .modal-content hr {
       border: none;
@@ -1362,26 +1386,213 @@
     }
     .modal-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
       gap: 8px;
       margin: 16px 0 20px;
     }
-    .modal-gallery a {
+    .modal-gallery-item {
+      position: relative;
       display: block;
-      border-radius: 8px;
+      width: 100%;
+      padding: 0;
+      border-radius: 9px;
       overflow: hidden;
       border: 1px solid var(--border);
       aspect-ratio: 4 / 3;
       background: var(--surface-soft);
+      cursor: zoom-in;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
-    .modal-gallery img {
+    .modal-gallery-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(7, 16, 31, 0.14);
+      transform: translateY(-1px);
+    }
+    .modal-gallery-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.2s;
+      transition: transform 0.3s ease;
     }
-    .modal-gallery a:hover img { transform: scale(1.06); }
+    .modal-gallery-item:hover img { transform: scale(1.07); }
+
+    /* IN-PAGE ANIMATED LIGHTBOX */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(4, 9, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+    .lightbox-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .lightbox-top {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      z-index: 2;
+    }
+    .lightbox-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .lightbox-caption {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      text-align: center;
+    }
+    .lightbox-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s, transform 0.18s, border-color 0.18s;
+    }
+    .lightbox-close:hover {
+      background: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold);
+      transform: rotate(90deg);
+    }
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 52px;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox-backdrop.open .lightbox-img.ready {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .lightbox-img.switching {
+      opacity: 0 !important;
+      transform: scale(0.96) !important;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(7, 16, 31, 0.65);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      z-index: 3;
+    }
+    .lightbox-nav:hover {
+      background: var(--gold);
+      color: var(--obsidian);
+      border-color: var(--gold);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .lightbox-nav.prev { left: 4px; }
+    .lightbox-nav.next { right: 4px; }
+    .lightbox-thumbs {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px 4px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.45) transparent;
+    }
+    .lightbox-thumb {
+      width: 58px;
+      height: 42px;
+      padding: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      opacity: 0.55;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .lightbox-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox-thumb:hover { opacity: 0.9; transform: translateY(-1px); }
+    .lightbox-thumb.active {
+      opacity: 1;
+      border-color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+    @media (max-width: 600px) {
+      .lightbox-stage { padding: 8px 6px; }
+      .lightbox-nav { width: 36px; height: 36px; font-size: 20px; }
+      .lightbox-caption { display: none; }
+      .lightbox-img { max-height: 70vh; }
+    }
 
     /* Smooth Reveal */
     .reveal {
@@ -1857,6 +2068,21 @@
     </div>
   </div>
 
+  <!-- In-Page Animated Photo Lightbox -->
+  <div class="lightbox-backdrop" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <button class="lightbox-close" id="lbClose" aria-label="Закрыть фото">×</button>
+    </div>
+    <div class="lightbox-stage" id="lbStage">
+      <button class="lightbox-nav prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+      <button class="lightbox-nav next" id="lbNext" aria-label="Следующее фото">›</button>
+    </div>
+    <div class="lightbox-thumbs" id="lbThumbs"></div>
+  </div>
+
   <button class="back-top" id="backTop" aria-label="Наверх">↑</button>
   <div class="toast" id="toast"></div>
 
@@ -2011,10 +2237,18 @@
       document.getElementById("modalMeta").textContent = `${tagText} · ${item.date}`;
       document.getElementById("modalTitle").textContent = item.title;
 
-      // Top cover photo
+      // Top cover photo (clickable to open in-page lightbox at index 0)
       const mediaTop = document.getElementById("modalMediaTop");
+      const allImgs = (item.images && item.images.length) ? item.images : (item.cover ? [item.cover] : []);
+      const dict = I18N[currentLang];
       if (item.cover) {
-        mediaTop.innerHTML = `<img class="modal-hero-img" src="${escHtml(item.cover)}" alt="${escHtml(item.title)}" onerror="imgFallback(this,'${escHtml(item.cover)}',false)" />`;
+        const countLabel = allImgs.length > 1 ? `🔍 1 / ${allImgs.length}` : "🔍";
+        mediaTop.innerHTML = `
+          <div class="modal-hero-wrap" onclick="openLightbox(0)">
+            <img class="modal-hero-img" src="${escHtml(item.cover)}" alt="${escHtml(item.title)}" onerror="imgFallback(this,'${escHtml(item.cover)}',true)" />
+            <span class="modal-zoom-badge">${countLabel}</span>
+          </div>
+        `;
       } else {
         mediaTop.innerHTML = "";
       }
@@ -2039,15 +2273,15 @@
         vidEl.innerHTML = "";
       }
 
-      // Photo gallery (excluding cover already shown at top)
+      // Photo gallery (opens smoothly in-page via Lightbox)
       const galEl = document.getElementById("modalGallery");
-      const extraImgs = (item.images || []).slice(1);
+      const extraImgs = allImgs.slice(1);
       if (extraImgs.length) {
         galEl.style.display = "grid";
-        galEl.innerHTML = extraImgs.map(src => `
-          <a href="${escHtml(src)}" target="_blank" rel="noopener noreferrer" onclick="this.href=this.querySelector('img').currentSrc||this.href">
+        galEl.innerHTML = extraImgs.map((src, i) => `
+          <button type="button" class="modal-gallery-item" onclick="openLightbox(${i + 1})" aria-label="${escHtml(dict.photoCount)} ${i + 2}">
             <img src="${escHtml(src)}" alt="${escHtml(item.title)}" loading="lazy" onerror="imgFallback(this,'${escHtml(src)}',true)" />
-          </a>
+          </button>
         `).join("");
       } else {
         galEl.style.display = "none";
@@ -2061,7 +2295,116 @@
       document.body.style.overflow = "hidden";
     }
 
+    /* === IN-PAGE ANIMATED LIGHTBOX === */
+    let lbImages = [];
+    let lbIndex = 0;
+    let lbTouchStartX = 0;
+
+    function openLightbox(index) {
+      if (!activeArticle) return;
+      lbImages = (activeArticle.images && activeArticle.images.length)
+        ? activeArticle.images
+        : (activeArticle.cover ? [activeArticle.cover] : []);
+      if (!lbImages.length) return;
+
+      lbIndex = Math.max(0, Math.min(index, lbImages.length - 1));
+      const lb = document.getElementById("photoLightbox");
+      document.getElementById("lbCaption").textContent = activeArticle.title || "";
+
+      const showNav = lbImages.length > 1;
+      document.getElementById("lbPrev").style.display = showNav ? "inline-flex" : "none";
+      document.getElementById("lbNext").style.display = showNav ? "inline-flex" : "none";
+
+      const thumbsEl = document.getElementById("lbThumbs");
+      if (showNav) {
+        thumbsEl.style.display = "flex";
+        thumbsEl.innerHTML = lbImages.map((src, i) => `
+          <button type="button" class="lightbox-thumb ${i === lbIndex ? 'active' : ''}" onclick="showLightboxImage(${i})" aria-label="Photo ${i + 1}">
+            <img src="${escHtml(src)}" alt="" loading="lazy" onerror="imgFallback(this,'${escHtml(src)}',true)" />
+          </button>
+        `).join("");
+      } else {
+        thumbsEl.style.display = "none";
+        thumbsEl.innerHTML = "";
+      }
+
+      lb.classList.add("open");
+      showLightboxImage(lbIndex, true);
+    }
+
+    function showLightboxImage(index, immediate) {
+      if (!lbImages.length) return;
+      lbIndex = (index + lbImages.length) % lbImages.length;
+      const rel = lbImages[lbIndex];
+      const imgEl = document.getElementById("lbImg");
+
+      document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${lbImages.length}`;
+      document.querySelectorAll("#lbThumbs .lightbox-thumb").forEach((btn, i) => {
+        btn.classList.toggle("active", i === lbIndex);
+        if (i === lbIndex) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+
+      const loadSrc = () => {
+        imgEl.dataset.triedLegacy = "";
+        imgEl.onload = () => {
+          imgEl.classList.remove("switching");
+          imgEl.classList.add("ready");
+        };
+        imgEl.onerror = () => {
+          if (!imgEl.dataset.triedLegacy) {
+            imgEl.dataset.triedLegacy = "1";
+            imgEl.src = LEGACY_ORIGIN + rel;
+          } else {
+            imgEl.classList.remove("switching");
+            imgEl.classList.add("ready");
+          }
+        };
+        imgEl.src = rel;
+      };
+
+      if (immediate) {
+        imgEl.classList.remove("ready", "switching");
+        loadSrc();
+      } else {
+        imgEl.classList.add("switching");
+        setTimeout(loadSrc, 130);
+      }
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("photoLightbox");
+      lb.classList.remove("open");
+      const imgEl = document.getElementById("lbImg");
+      imgEl.classList.remove("ready", "switching");
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", e => {
+      e.stopPropagation();
+      showLightboxImage(lbIndex - 1);
+    });
+    document.getElementById("lbNext").addEventListener("click", e => {
+      e.stopPropagation();
+      showLightboxImage(lbIndex + 1);
+    });
+    document.getElementById("photoLightbox").addEventListener("click", e => {
+      if (e.target.id === "photoLightbox" || e.target.id === "lbStage") closeLightbox();
+    });
+
+    // Touch swipe on mobile
+    const lbStage = document.getElementById("lbStage");
+    lbStage.addEventListener("touchstart", e => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(dx) > 45 && lbImages.length > 1) {
+        showLightboxImage(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+      }
+    }, { passive: true });
+
     function closeModal() {
+      closeLightbox();
       document.getElementById("articleModal").classList.remove("open");
       document.getElementById("modalVideos").innerHTML = "";
       document.body.style.overflow = "";
@@ -2072,6 +2415,13 @@
       if (e.target.id === "articleModal") closeModal();
     });
     document.addEventListener("keydown", e => {
+      const lbOpen = document.getElementById("photoLightbox").classList.contains("open");
+      if (lbOpen) {
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowRight") showLightboxImage(lbIndex + 1);
+        else if (e.key === "ArrowLeft") showLightboxImage(lbIndex - 1);
+        return;
+      }
       if (e.key === "Escape") closeModal();
     });
 
